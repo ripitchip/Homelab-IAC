@@ -16,5 +16,7 @@ variable "vms" {
     ram  = number
     ip   = string
     vlan = number
+    disk = number  
+    target_node = string
   }))
 }

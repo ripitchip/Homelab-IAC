@@ -6,7 +6,7 @@ provider "proxmox" {
   ssh {
     agent       = false
     username    = "root"
-    private_key = file("/home/vscode/.ssh/id_ed25519")
+    private_key = file("/home/vscode/.ssh/id_rsa")
 
     node {
       name    = var.proxmox_node

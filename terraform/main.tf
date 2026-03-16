@@ -2,11 +2,18 @@ resource "proxmox_virtual_environment_vm" "ubuntu_nodes" {
   for_each = var.vms
 
   name      = each.key
-  node_name = var.proxmox_node
+  node_name = each.value.target_node 
   vm_id     = each.value.id
-  tags      = ["terraform", "ubuntu", "managed-by-ansible"]
+  
+  tags = [
+    "terraform", 
+    "managed-by-ansible", 
+    length(regexall("k8s", each.key)) > 0 ? "k8s" : "nexus"
+  ]
 
-  agent { enabled = false }
+  agent { 
+    enabled = false 
+  }
 
   cpu {
     cores = each.value.cpu
@@ -26,18 +33,18 @@ resource "proxmox_virtual_environment_vm" "ubuntu_nodes" {
     datastore_id = "local-lvm"
     file_id      = "ISO_Storage:iso/noble-server-cloudimg-amd64.img"
     interface    = "virtio0"
-    size         = 20
+    size         = each.value.disk
     file_format  = "raw"
   }
 
   initialization {
     datastore_id = "local-lvm"
-    interface    = "scsi1"
+    interface    = "scsi0"
 
     ip_config {
       ipv4 {
         address = "${each.value.ip}/24"
-        gateway = "192.168.10.1"
+        gateway = "192.168.${split(".", each.value.ip)[2]}.1"
       }
     }
 
