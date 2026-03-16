@@ -1,0 +1,17 @@
+vms = {
+  "srv-web-01" = {
+    id   = 200
+    cpu  = 2
+    ram  = 2048
+    ip   = "192.168.10.11"
+    vlan = 10
+  },
+  "srv-db-01" = {
+    id   = 201
+    cpu  = 4
+    ram  = 4096
+    ip   = "192.168.10.12"
+    vlan = 10
+  }
+}
+ssh_public_key = ""
