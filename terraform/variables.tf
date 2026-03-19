@@ -15,6 +15,7 @@ variable "vms" {
     cpu  = number
     ram  = number
     ip   = string
+    dns  = optional(string)
     vlan = number
     disk = number  
     target_node = string

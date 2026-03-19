@@ -48,6 +48,10 @@ resource "proxmox_virtual_environment_vm" "ubuntu_nodes" {
       }
     }
 
+    dns {
+      servers = each.value.dns != null ? [each.value.dns] : ["192.168.${split(".", each.value.ip)[2]}.1"]
+    }
+
     user_account {
       keys     = [var.ssh_public_key]
       username = "ubuntu"
